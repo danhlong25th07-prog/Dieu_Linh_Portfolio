@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Diệu Linh | Portfolio Hàn Quốc học</title>
+
+    <!-- Phông chữ: Cormorant Garamond (thanh thoát), Quicksand (mềm mại, dễ đọc) & Gowun Batang (chữ Hàn Quốc) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Gowun+Batang:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /*
+        ==========================================================================
+           SPORTY GREEN & WHITE SCRAPBOOK + KOREAN TOUCHES - NGUYỄN DIỆU LINH
+        ==========================================================================
+        */
+        :root {
+            /* Nền xanh lá dịu mắt & trắng sáng kiểu Diêm Khánh Ngọc */
+            --bg-top: #F4F9F5;
+            --bg-mid: #E6F2E9;
+            --bg-bottom: #FFFFFF;
+
+            /* Thẻ scrapbook trắng trong nhẹ */
+            --paper: rgba(255, 255, 255, 0.90);
+            --paper-solid: #FFFFFF;
+            --border-green: rgba(31, 130, 77, 0.18);
+            --border-green-strong: rgba(31, 130, 77, 0.42);
+
+            /* Màu xanh lá thể thao chủ đạo */
+            --green-main: #1B7D48;
+            --green-bright: #269959;
+            --green-dark: #145A34;
+            --green-tint: #EAF5EE;
+            --green-tape: rgba(114, 189, 143, 0.42);
+
+            /* Điểm nhấn nhẹ mang sắc thái Hàn Quốc */
+            --ko-pink: #D46A82;       /* Hoa Mugunghwa */
+            --ko-ginkgo: #CF9B34;     /* Lá ngân hạnh vàng Seoul */
+            --ko-seal: #B93B3B;       /* Con dấu đỏ truyền thống */
+            --ko-cream: #FBF7F0;
+
+            /* Màu chữ rõ ràng, dịu mắt */
+            --text-main: #1E2E25;
+            --text-muted: #4C6155;
+
+            /* Bóng đổ kiểu giấy scrapbook */
+            --shadow-card: 0 12px 30px rgba(20, 90, 52, 0.08), 0 2px 6px rgba(20, 90, 52, 0.05);
+            --shadow-hover: 0 18px 40px rgba(20, 90, 52, 0.14), 0 4px 10px rgba(20, 90, 52, 0.06);
+
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.4s cubic-bezier(0.22, 0.8, 0.28, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.85;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Lưới chấm nhỏ như sổ tay scrapbook + ánh sáng xanh nhẹ */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(27, 125, 72, 0.11) 1px, transparent 1px);
+            background-size: 28px 28px;
+            z-index: -3;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -15%;
+            right: -10%;
+            width: 52vw;
+            height: 52vw;
+            background: radial-gradient(circle, rgba(38, 153, 89, 0.12) 0%, rgba(212, 106, 130, 0.06) 45%, transparent 72%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .kr-text {
+            font-family: 'Gowun Batang', serif;
+            letter-spacing: 0.04em;
+        }
+
+        /* HỌA TIẾT TRANG TRÍ HÀN QUỐC NHẸ NHÀNG */
+        .decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.72;
+            animation: drift 16s ease-in-out infinite alternate;
+            filter: drop-shadow(0 6px 12px rgba(20, 90, 52, 0.08));
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(4deg); }
+            100% { transform: translateY(10px) rotate(-4deg); }
+        }
+
+        .kr-vertical-ribbon {
+            position: fixed;
+            right: 22px;
+            top: 130px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-family: 'Gowun Batang', serif;
+            font-size: 13px;
+            letter-spacing: 8px;
+            color: rgba(27, 125, 72, 0.24);
+            pointer-events: none;
+            z-index: -1;
+            user-select: none;
+        }
+
+        /* NAVBAR GỌN GÀNG, RÕ NÉT KHI CUỘN */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 46px;
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(27, 125, 72, 0.14);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .nav-brand .brand-main {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-brand .brand-dot {
+            color: var(--green-bright);
+        }
+
+        .nav-brand .brand-kr {
+            font-family: 'Gowun Batang', serif;
+            font-size: 12px;
+            color: var(--green-main);
+            background: var(--green-tint);
+            padding: 2px 9px;
+            border-radius: 20px;
+            border: 1px solid rgba(27, 125, 72, 0.18);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 2px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green-bright);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green-main);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* KHUNG CHÍNH */
+        .container {
+            max-width: 1120px;
+            margin: 48px auto 76px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 78px;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HERO SCRAPBOOK BẤT ĐỐI XỨNG */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 365px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* Thẻ Polaroid có băng dính giấy dán scrapbook */
+        .polaroid-wrap {
+            position: relative;
+            transform: rotate(-1.6deg);
+            transition: var(--transition);
+        }
+
+        .polaroid-wrap:hover {
+            transform: rotate(0deg) translateY(-6px);
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2.5deg);
+            width: 120px;
+            height: 28px;
+            background: var(--green-tape);
+            border-left: 2px dashed rgba(255, 255, 255, 0.55);
+            border-right: 2px dashed rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(2px);
+            z-index: 4;
+            box-shadow: 0 2px 6px rgba(20, 90, 52, 0.12);
+        }
+
+        .polaroid-card {
+            background: var(--paper-solid);
+            padding: 16px 16px 26px 16px;
+            border-radius: 6px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(27, 125, 72, 0.12);
+            position: relative;
+        }
+
+        .avatar-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1.02;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #1C1715;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            transition: transform 0.7s ease;
+            display: block;
+        }
+
+        .polaroid-wrap:hover .avatar-frame img {
+            transform: scale(1.04);
+        }
+
+        .avatar-chip {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--green-dark);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        .avatar-chip .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green-bright);
+        }
+
+        /* Sticker bướm trắng nhỏ góc khung ảnh */
+        .butterfly-sticker {
+            position: absolute;
+            top: 22px;
+            left: -14px;
+            width: 42px;
+            height: 42px;
+            transform: rotate(-16deg);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.16));
+            z-index: 5;
+        }
+
+        .polaroid-caption {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .polaroid-caption h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 31px;
+            font-weight: 700;
+            color: var(--green-dark);
+            line-height: 1.18;
+        }
+
+        .polaroid-caption .major-line {
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--green-bright);
+            margin-top: 4px;
+        }
+
+        .polaroid-meta {
+            list-style: none;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(27, 125, 72, 0.25);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .polaroid-meta li {
+            font-size: 13.8px;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .polaroid-meta li strong {
+            color: var(--text-main);
+        }
+
+        .polaroid-meta li::before {
+            content: '✦';
+            color: var(--green-bright);
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        /* Tờ giấy giới thiệu bên phải (họa tiết cửa sổ Hanok mờ) */
+        .intro-sheet {
+            background: var(--paper);
+            border: 1px solid var(--border-green);
+            border-radius: var(--radius-lg);
+            padding: 40px 42px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            transform: rotate(0.6deg);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .intro-sheet:hover {
+            transform: rotate(0deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Họa tiết ô cửa sổ Hanok mờ góc phải */
+        .intro-sheet::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 190px;
+            height: 190px;
+            background-image:
+                linear-gradient(to right, rgba(27, 125, 72, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(27, 125, 72, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            mask-image: radial-gradient(circle at top right, black 20%, transparent 72%);
+            -webkit-mask-image: radial-gradient(circle at top right, black 20%, transparent 72%);
+            pointer-events: none;
+        }
+
+        /* Norigae treo nhẹ góc trên bên phải thẻ */
+        .norigae-corner {
+            position: absolute;
+            top: -2px;
+            right: 26px;
+            width: 28px;
+            height: 82px;
+            pointer-events: none;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 18px;
+        }
+
+        .pill {
+            font-size: 12.2px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 30px;
+            border: 1px solid transparent;
+        }
+
+        .pill-green {
+            background: var(--green-tint);
+            color: var(--green-dark);
+            border-color: rgba(27, 125, 72, 0.22);
+        }
+
+        .pill-pink {
+            background: rgba(212, 106, 130, 0.11);
+            color: #A8445C;
+            border-color: rgba(212, 106, 130, 0.26);
+        }
+
+        .pill-gold {
+            background: rgba(207, 155, 52, 0.12);
+            color: #8A6518;
+            border-color: rgba(207, 155, 52, 0.28);
+        }
+
+        .intro-sheet h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            line-height: 1.18;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .intro-sheet h2 span {
+            color: var(--green-main);
+            font-style: italic;
+        }
+
+        .intro-sheet p {
+            font-size: 15.6px;
+            color: var(--text-muted);
+            line-height: 1.88;
+            margin-bottom: 14px;
+            text-align: justify;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 26px;
+        }
+
+        .btn-primary {
+            background: var(--green-main);
+            color: #FFF;
+            padding: 13px 26px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(27, 125, 72, 0.24);
+        }
+
+        .btn-primary:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(27, 125, 72, 0.32);
+        }
+
+        .btn-outline {
+            background: #FFF;
+            color: var(--green-main);
+            padding: 13px 26px;
+            border-radius: 30px;
+            border: 1.5px solid var(--green-main);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--green-tint);
+            transform: translateY(-2px);
+        }
+
+        /* TIÊU ĐỀ MỤC */
+        .section-head {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-head .kr-sub {
+            display: inline-block;
+            font-family: 'Gowun Batang', serif;
+            font-size: 13px;
+            color: var(--green-main);
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(27, 125, 72, 0.2);
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .section-head h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        /* DẢI THÔNG TIN NGẮN: HÀN QUỐC HỌC & MỤC TIÊU MÔN HỌC */
+        .note-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .note-card {
+            background: var(--paper);
+            border: 1px solid var(--border-green);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .note-card:nth-child(1) { transform: rotate(-0.8deg); }
+        .note-card:nth-child(2) { transform: translateY(-8px) rotate(0.5deg); border-top: 3px solid var(--green-bright); }
+        .note-card:nth-child(3) { transform: rotate(0.9deg); }
+
+        .note-card:hover {
+            transform: rotate(0deg) translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-green-strong);
+        }
+
+        .note-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--green-bright);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .note-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .note-card p {
+            font-size: 14.6px;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        /* LƯỚI 6 TUẦN BÀI TẬP KIỂU SCRAPBOOK */
+        .diary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .week-card {
+            background: var(--paper);
+            border: 1px solid var(--border-green);
+            border-radius: var(--radius-md);
+            padding: 32px 24px 26px 24px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        /* Miếng băng dính nhỏ trên đầu mỗi thẻ */
+        .week-card::before {
+            content: '';
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 58px;
+            height: 18px;
+            background: rgba(114, 189, 143, 0.36);
+            border-radius: 2px;
+        }
+
+        .week-card:nth-child(3n+2)::before {
+            background: rgba(212, 106, 130, 0.25);
+            transform: translateX(-50%) rotate(2deg);
+        }
+
+        .week-card:nth-child(3n)::before {
+            background: rgba(207, 155, 52, 0.28);
+            transform: translateX(-50%) rotate(-2deg);
+        }
+
+        .week-card:nth-child(1) { transform: rotate(-0.9deg); }
+        .week-card:nth-child(2) { transform: translateY(14px) rotate(0.7deg); }
+        .week-card:nth-child(3) { transform: rotate(-0.5deg); }
+        .week-card:nth-child(4) { transform: rotate(0.8deg); }
+        .week-card:nth-child(5) { transform: translateY(14px) rotate(-0.7deg); }
+        .week-card:nth-child(6) { transform: rotate(0.6deg); }
+
+        .week-card:hover,
+        .week-card:focus-visible {
+            transform: rotate(0deg) translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-green-strong);
+            background: #FFFFFF;
+            outline: none;
+        }
+
+        .week-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .week-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--green-dark);
+            background: var(--green-tint);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .week-code {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .week-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--text-main);
+            font-weight: 700;
+            line-height: 1.28;
+            margin-top: 2px;
+        }
+
+        .week-card p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            line-height: 1.72;
+            flex-grow: 1;
+        }
+
+        .card-btn {
+            align-self: flex-start;
+            background: none;
+            border: 1px solid rgba(27, 125, 72, 0.34);
+            color: var(--green-main);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .week-card:hover .card-btn {
+            background: var(--green-main);
+            color: #FFF;
+            border-color: var(--green-main);
+        }
+
+        /* KHO TÀI LIỆU PDF */
+        .files-panel {
+            background: var(--paper);
+            border: 1.5px dashed rgba(27, 125, 72, 0.38);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .file-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 20px 16px;
+            background: var(--ko-cream);
+            border: 1px solid rgba(27, 125, 72, 0.2);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 14.5px;
+            transition: var(--transition);
+        }
+
+        .file-link .file-sub {
+            font-size: 12.2px;
+            font-weight: 600;
+            color: var(--green-main);
+        }
+
+        .file-link:hover {
+            background: var(--green-tint);
+            border-color: var(--green-bright);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(27, 125, 72, 0.12);
+        }
+
+        /* LỜI KẾT SCRAPBOOK + CON DẤU HÀN QUỐC */
+        .conclusion-card {
+            background: var(--paper);
+            border: 1px solid var(--border-green);
+            border-radius: var(--radius-lg);
+            padding: 56px 52px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-card::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(27, 125, 72, 0.13);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        .conclusion-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+
+        .conclusion-card p {
+            max-width: 780px;
+            margin: 0 auto 14px auto;
+            font-size: 15.6px;
+            color: var(--text-muted);
+            line-height: 1.88;
+            text-align: justify;
+        }
+
+        .sig-row {
+            margin-top: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--green-main);
+        }
+
+        /* Con dấu đỏ truyền thống Hàn Quốc (도장) */
+        .kr-stamp {
+            width: 42px;
+            height: 42px;
+            border: 2px solid var(--ko-seal);
+            border-radius: 6px;
+            color: var(--ko-seal);
+            font-family: 'Gowun Batang', serif;
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 1.15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transform: rotate(-6deg);
+            opacity: 0.85;
+            user-select: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 0 20px 42px 20px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        /* MODAL CHI TIẾT */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(25, 45, 34, 0.38);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: #FFFFFF;
+            max-width: 680px;
+            width: 100%;
+            margin: 5% auto;
+            padding: 40px 42px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-green-strong);
+            box-shadow: 0 24px 60px rgba(20, 60, 38, 0.2);
+            position: relative;
+            animation: popIn 0.32s cubic-bezier(0.2, 0.85, 0.3, 1.12);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--green-tint);
+            color: var(--green-dark);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background: var(--green-main);
+            color: #FFF;
+            transform: rotate(90deg);
+        }
+
+        .modal-sub {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--green-bright);
+            margin-bottom: 6px;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 31px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+            padding-right: 40px;
+            margin-bottom: 10px;
+        }
+
+        .modal-meta {
+            font-size: 13.8px;
+            color: var(--text-muted);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed rgba(27, 125, 72, 0.28);
+            font-style: italic;
+        }
+
+        .modal-item {
+            background: var(--green-tint);
+            border-left: 3px solid var(--green-bright);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 12px;
+            font-size: 14.8px;
+            color: var(--text-main);
+            line-height: 1.75;
+        }
+
+        .modal-pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            background: var(--green-main);
+            color: #FFF;
+            padding: 11px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .modal-pdf-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 960px) {
+            .kr-vertical-ribbon { display: none; }
+            .navbar {
+                padding: 14px 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .nav-links { gap: 18px; flex-wrap: wrap; justify-content: center; }
+            .nav-links a { font-size: 12.2px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+            .polaroid-wrap,
+            .intro-sheet,
+            .note-card,
+            .note-card:nth-child(n),
+            .week-card,
+            .week-card:nth-child(n) {
+                transform: none;
+            }
+            .intro-sheet { padding: 30px 24px; }
+            .intro-sheet h2 { font-size: 34px; }
+            .note-strip,
+            .diary-grid,
+            .file-grid {
+                grid-template-columns: 1fr;
+            }
+            .files-panel { padding: 34px 20px; }
+            .conclusion-card { padding: 40px 24px; }
+            .modal-box { padding: 30px 22px; margin: 8% auto; }
+            .decor { opacity: 0.4; transform: scale(0.76); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DÒNG CHỮ HANGUL MỜ TRANG TRÍ DỌC -->
+    <div class="kr-vertical-ribbon" aria-hidden="true">안녕하세요 • 한국학과</div>
+
+    <!-- HỌA TIẾT HÀN QUỐC NHẸ NHÀNG: HOA MUGUNGHWA, LÁ NGÂN HẠNH & CÁNH HOA ANH ĐÀO -->
+    <!-- Hoa Mugunghwa (무궁화) - Quốc hoa Hàn Quốc -->
+    <div class="decor" style="top: 11%; left: 2.5%; width: 64px; height: 64px; animation-duration: 15s;">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="20" rx="13" ry="16" fill="#F4C7D2"/>
+            <ellipse cx="59" cy="34" rx="13" ry="16" transform="rotate(72 59 34)" fill="#F7D3DC"/>
+            <ellipse cx="52" cy="57" rx="13" ry="16" transform="rotate(144 52 57)" fill="#F4C7D2"/>
+            <ellipse cx="28" cy="57" rx="13" ry="16" transform="rotate(-144 28 57)" fill="#F7D3DC"/>
+            <ellipse cx="21" cy="34" rx="13" ry="16" transform="rotate(-72 21 34)" fill="#F4C7D2"/>
+            <circle cx="40" cy="40" r="9.5" fill="#C44D67"/>
+            <circle cx="40" cy="40" r="4.5" fill="#F5D782"/>
+            <line x1="40" y1="40" x2="40" y2="27" stroke="#F5D782" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Lá ngân hạnh vàng (은행잎) - nét đặc trưng mùa thu Seoul -->
+    <div class="decor" style="top: 22%; right: 4.5%; width: 58px; height: 58px; animation-duration: 19s; animation-delay: -3s;">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 45C22 44 12 36 8 24C17 18 27 16 32 21C37 16 47 18 56 24C52 36 42 44 32 45Z" fill="#E3BC5A" fill-opacity="0.82"/>
+            <path d="M32 44V58" stroke="#9E7B28" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 43L18 25M32 43L25 22M32 43L39 22M32 43L46 25" stroke="#B68E30" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+        </svg>
+    </div>
+
+    <!-- Lá ngân hạnh nhỏ góc dưới trái -->
+    <div class="decor" style="top: 66%; left: 3%; width: 46px; height: 46px; animation-duration: 21s; animation-delay: -5s;">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 45C22 44 12 36 8 24C17 18 27 16 32 21C37 16 47 18 56 24C52 36 42 44 32 45Z" fill="#6BB88B" fill-opacity="0.58"/>
+            <path d="M32 44V58" stroke="#2D7D50" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Cánh hoa nhỏ góc dưới phải -->
+    <div class="decor" style="bottom: 8%; right: 5%; width: 44px; height: 44px; animation-duration: 17s; animation-delay: -2s;">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 10C44 16 48 34 32 54C16 34 20 16 32 10Z" fill="#F2BCC9" fill-opacity="0.72"/>
+            <path d="M32 18V49" stroke="#D46A82" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#hero" class="nav-brand">
+            <span class="brand-main">Diệu Linh<span class="brand-dot">.</span></span>
+            <span class="brand-kr">한국학과</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Giới thiệu</a></li>
+            <li><a href="#focus">Định hướng</a></li>
+            <li><a href="#diary">Bài tập 6 tuần</a></li>
+            <li><a href="#files">Kho báo cáo</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <!-- HERO SECTION (POLAROID + GIỚI THIỆU BẢN THÂN) -->
+        <section id="hero" class="hero-grid fade-up">
+            <div class="polaroid-wrap">
+                <div class="washi-tape" aria-hidden="true"></div>
+
+                <!-- Sticker bướm trắng nhỏ đồng điệu với ảnh -->
+                <svg class="butterfly-sticker" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M24 23C18 11 6 10 7 21C8 28 16 29 22 25C16 29 12 36 17 40C22 43 24 34 24 26" fill="#FFFFFF" stroke="#B7CEBF" stroke-width="1.2"/>
+                    <path d="M24 23C30 11 42 10 41 21C40 28 32 29 26 25C32 29 36 36 31 40C26 43 24 34 24 26" fill="#F4FBF6" stroke="#B7CEBF" stroke-width="1.2"/>
+                    <line x1="24" y1="18" x2="24" y2="33" stroke="#537360" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+
+                <div class="polaroid-card">
+                    <div class="avatar-frame">
+                        <img src="avatar.jpg" alt="Nguyễn Diệu Linh">
+                        <div class="avatar-chip"><span class="dot"></span> <span class="kr-text">안녕하세요</span></div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <h1>Nguyễn Diệu Linh</h1>
+                        <p class="major-line">Chuyên ngành Hàn Quốc học</p>
+                        <ul class="polaroid-meta">
+                            <li><span><strong>Trường:</strong> ĐH Khoa học Xã hội và Nhân văn</span></li>
+                            <li><span><strong>Mã SV:</strong> 26030631</span></li>
+                            <li><span><strong>Học phần:</strong> Nhập môn Công nghệ số &amp; Ứng dụng AI</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-sheet">
+                <!-- Tua rua Norigae nhỏ trang trí góc thẻ -->
+                <svg class="norigae-corner" viewBox="0 0 28 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <line x1="14" y1="0" x2="14" y2="18" stroke="#1B7D48" stroke-width="2"/>
+                    <circle cx="14" cy="24" r="6" fill="#D46A82"/>
+                    <circle cx="14" cy="24" r="2.2" fill="#FFF"/>
+                    <path d="M9 31H19L17 37H11L9 31Z" fill="#1B7D48"/>
+                    <line x1="11" y1="37" x2="9" y2="68" stroke="#D46A82" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="14" y1="37" x2="14" y2="74" stroke="#1B7D48" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="17" y1="37" x2="19" y2="68" stroke="#D46A82" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+
+                <div class="pill-row">
+                    <span class="pill pill-green">Hàn Quốc học • <span class="kr-text">한국학과</span></span>
+                    <span class="pill pill-pink">ĐH KHXH&amp;NV</span>
+                    <span class="pill pill-gold">MSSV 26030631</span>
+                </div>
+                <h2>Góc Lưu Trữ Học Tập <br><span>Công Nghệ Số &amp; AI</span></h2>
+                <p>Xin chào, mình tên là Nguyễn Diệu Linh, mã sinh viên 26030631, hiện đang là sinh viên Trường Đại học Khoa học Xã hội và Nhân văn, chuyên ngành Hàn Quốc học. Hiện tại, mình đang theo học bộ môn Nhập môn Công nghệ số và Ứng dụng trong Trí tuệ nhân tạo. Đây là môn học mang đến cho mình cơ hội tiếp cận và tìm hiểu sâu hơn về sự phát triển của công nghệ số, đặc biệt là trí tuệ nhân tạo trong thời đại hiện nay.</p>
+                <p>Thông qua môn học, mình mong muốn trang bị những kiến thức nền tảng, rèn luyện kỹ năng sử dụng các công cụ công nghệ hiện đại và biết cách vận dụng trí tuệ nhân tạo một cách hiệu quả, có trách nhiệm vào học tập cũng như cuộc sống. Mình tin rằng những kiến thức và kỹ năng tích lũy được từ môn học sẽ trở thành hành trang hữu ích, giúp mình thích nghi tốt hơn với sự phát triển không ngừng của công nghệ trong tương lai.</p>
+                <div class="actions">
+                    <a href="#diary" class="btn-primary">Xem 6 tuần bài tập</a>
+                    <a href="#files" class="btn-outline">Mở báo cáo PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MỤC TIÊU HỌC TẬP -->
+        <section id="focus" class="fade-up">
+            <div class="section-head">
+                <span class="kr-sub">학습 목표</span>
+                <h3>Điều Mình Hướng Tới</h3>
+            </div>
+            <div class="note-strip">
+                <div class="note-card">
+                    <div class="note-num">01</div>
+                    <h4>Kiến thức nền tảng</h4>
+                    <p>Nắm vững cách quản lý tệp tin, tìm kiếm và thẩm định nguồn thông tin học thuật để phục vụ tốt việc học và nghiên cứu ngành Hàn Quốc học.</p>
+                </div>
+                <div class="note-card">
+                    <div class="note-num">02</div>
+                    <h4>Kỹ năng số &amp; AI</h4>
+                    <p>Thực hành đặt câu lệnh (prompt), cộng tác nhóm trực tuyến và kết hợp công cụ AI tạo sinh trong quá trình xây dựng nội dung học tập.</p>
+                </div>
+                <div class="note-card">
+                    <div class="note-num">03</div>
+                    <h4>Ứng dụng có trách nhiệm</h4>
+                    <p>Biết giữ tính trung thực học thuật, kiểm chứng thông tin từ AI và sử dụng công nghệ một cách chủ động trong học tập lẫn đời sống.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÀI TẬP 6 TUẦN -->
+        <section id="diary" class="fade-up">
+            <div class="section-head">
+                <span class="kr-sub">학습 기록</span>
+                <h3>Bài Tập Thực Hành 6 Tuần</h3>
+                <p>Nhấn vào từng tuần để xem tên bài tập và mở tệp báo cáo PDF tương ứng.</p>
+            </div>
+
+            <div class="diary-grid">
+                <div class="week-card" role="button" tabindex="0" onclick="openModal('w1')" onkeydown="handleKey(event, 'w1')">
+                    <div class="week-top">
+                        <span class="week-label">Tuần 1</span>
+                        <span class="week-code">Mục 1.4 • BT1</span>
+                    </div>
+                    <h4>Thao tác cơ bản với tệp tin và thư mục</h4>
+                    <p>Tạo, đổi tên, sắp xếp, sao chép, di chuyển, xóa và khôi phục dữ liệu đúng quy trình trên máy tính.</p>
+                    <button class="card-btn" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="week-card" role="button" tabindex="0" onclick="openModal('w2')" onkeydown="handleKey(event, 'w2')">
+                    <div class="week-top">
+                        <span class="week-label">Tuần 2</span>
+                        <span class="week-code">Mục 2.4 • BT2</span>
+                    </div>
+                    <h4>Tìm kiếm và đánh giá thông tin học thuật</h4>
+                    <p>Rèn kỹ năng tra cứu từ các nguồn uy tín và kiểm tra độ tin cậy trước khi dùng làm tài liệu tham khảo.</p>
+                    <button class="card-btn" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="week-card" role="button" tabindex="0" onclick="openModal('w3')" onkeydown="handleKey(event, 'w3')">
+                    <div class="week-top">
+                        <span class="week-label">Tuần 3</span>
+                        <span class="week-code">Mục 3.4 • BT2</span>
+                    </div>
+                    <h4>Viết Prompt hiệu quả cho các tác vụ học tập</h4>
+                    <p>Thử nghiệm cách đặt câu lệnh rõ ràng, có ngữ cảnh để AI hỗ trợ tóm tắt, giải thích và ôn tập tốt hơn.</p>
+                    <button class="card-btn" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="week-card" role="button" tabindex="0" onclick="openModal('w4')" onkeydown="handleKey(event, 'w4')">
+                    <div class="week-top">
+                        <span class="week-label">Tuần 4</span>
+                        <span class="week-code">Mục 4.4 • BT3</span>
+                    </div>
+                    <h4>Sử dụng công cụ hợp tác trực tuyến</h4>
+                    <p>Phối hợp làm việc nhóm trực tuyến từ soạn thảo, chia sẻ tệp đến theo dõi tiến độ cho dự án chung.</p>
+                    <button class="card-btn" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="week-card" role="button" tabindex="0" onclick="openModal('w5')" onkeydown="handleKey(event, 'w5')">
+                    <div class="week-top">
+                        <span class="week-label">Tuần 5</span>
+                        <span class="week-code">Mục 5.4 • BT2</span>
+                    </div>
+                    <h4>Sử dụng AI tạo sinh sáng tạo nội dung</h4>
+                    <p>Kết hợp công cụ AI hỗ trợ lên ý tưởng, biên tập và hoàn thiện sản phẩm nội dung số chỉn chu.</p>
+                    <button class="card-btn" type="button">Xem chi tiết →</button>
+                </div>
+
+                <div class="week-card" role="button" tabindex="0" onclick="openModal('w6')" onkeydown="handleKey(event, 'w6')">
+                    <div class="week-top">
+                        <span class="week-label">Tuần 6</span>
+                        <span class="week-code">Mục 6.4 • BT4</span>
+                    </div>
+                    <h4>Sử dụng AI có trách nhiệm trong học tập</h4>
+                    <p>Tìm hiểu quy định liêm chính học thuật, bảo mật dữ liệu và nguyên tắc tự kiểm chứng khi dùng AI.</p>
+                    <button class="card-btn" type="button">Xem chi tiết →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- KHO BÁO CÁO PDF -->
+        <section id="files" class="files-panel fade-up">
+            <div class="section-head" style="margin-bottom: 12px;">
+                <span class="kr-sub">과제 보관함</span>
+                <h3>Kho Báo Cáo 6 Tuần</h3>
+                <p>Nhấn để mở trực tiếp từng tệp PDF đã hoàn thiện.</p>
+            </div>
+            <div class="file-grid">
+                <a href="Tuan1_BaoCao.pdf.pdf" class="file-link" target="_blank" rel="noopener">
+                    <span>📄 Báo cáo Tuần 1</span>
+                    <span class="file-sub">Bài 1 – Mục 1.4</span>
+                </a>
+                <a href="Tuan2_BaoCao.pdf.pdf" class="file-link" target="_blank" rel="noopener">
+                    <span>📄 Báo cáo Tuần 2</span>
+                    <span class="file-sub">Bài 2 – Mục 2.4</span>
+                </a>
+                <a href="Tuan3_BaoCao.pdf.pdf" class="file-link" target="_blank" rel="noopener">
+                    <span>📄 Báo cáo Tuần 3</span>
+                    <span class="file-sub">Bài 3 – Mục 3.4</span>
+                </a>
+                <a href="Tuan4_BaoCao.pdf.pdf" class="file-link" target="_blank" rel="noopener">
+                    <span>📄 Báo cáo Tuần 4</span>
+                    <span class="file-sub">Bài 4 – Mục 4.4</span>
+                </a>
+                <a href="Tuan5_BaoCao.pdf.pdf" class="file-link" target="_blank" rel="noopener">
+                    <span>📄 Báo cáo Tuần 5</span>
+                    <span class="file-sub">Bài 5 – Mục 5.4</span>
+                </a>
+                <a href="Tuan6_BaoCao.pdf.pdf" class="file-link" target="_blank" rel="noopener">
+                    <span>📄 Báo cáo Tuần 6</span>
+                    <span class="file-sub">Bài 6 – Mục 6.4</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- LỜI KẾT -->
+        <section id="conclusion" class="conclusion-card fade-up">
+            <span class="kr-text" style="display:block; color: var(--green-main); font-size: 13px; margin-bottom: 8px;">마무리</span>
+            <h2>Đôi dòng khép lại 6 tuần học</h2>
+            <p>Hoàn thành sáu bài tập thực hành giúp mình làm quen từng bước với cách tổ chức dữ liệu, tìm kiếm tài liệu học thuật, làm việc nhóm trên môi trường số và ứng dụng AI theo hướng có chọn lọc.</p>
+            <p>Với sinh viên ngành Hàn Quốc học, đây đều là những kỹ năng thiết thực để đọc hiểu tài liệu đa ngôn ngữ, triển khai bài nghiên cứu và giữ sự chủ động trước những thay đổi nhanh của công nghệ.</p>
+            <div class="sig-row">
+                <span class="signature">Nguyễn Diệu Linh</span>
+                <span class="kr-stamp" title="Hàn Quốc học">한국<br>학인</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Portfolio cá nhân • Nguyễn Diệu Linh (26030631) • ĐH Khoa học Xã hội và Nhân văn
+    </footer>
+
+    <!-- MODAL CHI TIẾT TỪNG TUẦN -->
+    <div id="weekModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <button class="close-btn" type="button" aria-label="Đóng" onclick="closeModal()">✕</button>
+            <p id="modal-sub" class="modal-sub"></p>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p class="modal-meta">Nguyễn Diệu Linh • MSSV: 26030631 • Chuyên ngành Hàn Quốc học</p>
+            <div id="modal-body"></div>
+            <a id="modal-pdf-link" class="modal-pdf-btn" href="#" target="_blank" rel="noopener">📄 Mở báo cáo PDF</a>
+        </div>
+    </div>
+
+    <script>
+        // Cuộn mượt cho thanh điều hướng và nút bấm
+        document.querySelectorAll('.nav-links a, .actions a, .nav-brand').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: target.offsetTop - 86,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Cập nhật mục active trên thanh điều hướng
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('main section[id]');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                    });
+                }
+            });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        sections.forEach(sec => navObserver.observe(sec));
+
+        // Hiệu ứng hiện dần khi cuộn
+        const fadeObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+        // Dữ liệu chi tiết khớp đúng 6 tệp PDF đính kèm
+        const weeks = {
+            w1: {
+                sub: "Tuần 1 • Bài 1 – Bài tập 1 của mục 1.4",
+                title: "Thao tác cơ bản với tệp tin và thư mục",
+                pdf: "Tuan1_BaoCao.pdf.pdf",
+                notes: [
+                    "Mục tiêu: Làm chủ các thao tác quản lý dữ liệu nền tảng trên máy tính để sắp xếp tài liệu học tập gọn gàng, dễ tra cứu.",
+                    "Nội dung trọng tâm: Tạo thư mục và tệp tin, đổi tên đúng quy chuẩn, sao chép, di chuyển, xóa và khôi phục tệp.",
+                    "Tệp báo cáo đã đính kèm: Tuan1_BaoCao.pdf.pdf."
+                ]
+            },
+            w2: {
+                sub: "Tuần 2 • Bài 2 – Bài tập 2 của mục 2.4",
+                title: "Tìm kiếm và đánh giá thông tin học thuật",
+                pdf: "Tuan2_BaoCao.pdf.pdf",
+                notes: [
+                    "Mục tiêu: Nâng cao kỹ năng tìm kiếm tài liệu học thuật đáng tin cậy thay vì chỉ dùng nguồn thông tin đại trà.",
+                    "Nội dung trọng tâm: Xác định từ khóa, lựa chọn nguồn tra cứu phù hợp và đánh giá chất lượng tài liệu trước khi trích dẫn.",
+                    "Tệp báo cáo đã đính kèm: Tuan2_BaoCao.pdf.pdf."
+                ]
+            },
+            w3: {
+                sub: "Tuần 3 • Bài 3 – Bài tập 2 của mục 3.4",
+                title: "Viết Prompt hiệu quả cho các tác vụ học tập",
+                pdf: "Tuan3_BaoCao.pdf.pdf",
+                notes: [
+                    "Mục tiêu: Biết cách diễn đạt yêu cầu rõ ràng và đầy đủ ngữ cảnh để nhận được phản hồi sát nhu cầu học tập từ AI.",
+                    "Nội dung trọng tâm: Thực hành điều chỉnh câu lệnh qua các mức độ khác nhau cho việc tóm tắt, giải thích kiến thức và ôn tập.",
+                    "Tệp báo cáo đã đính kèm: Tuan3_BaoCao.pdf.pdf."
+                ]
+            },
+            w4: {
+                sub: "Tuần 4 • Bài 4 – Bài tập 3 của mục 4.4",
+                title: "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+                pdf: "Tuan4_BaoCao.pdf.pdf",
+                notes: [
+                    "Mục tiêu: Làm quen với quy trình phối hợp từ xa hiệu quả khi thực hiện bài tập và dự án nhóm.",
+                    "Nội dung trọng tâm: Đồng soạn thảo tài liệu, lưu trữ – phân quyền chia sẻ tệp và trao đổi tiến độ trực tuyến.",
+                    "Tệp báo cáo đã đính kèm: Tuan4_BaoCao.pdf.pdf."
+                ]
+            },
+            w5: {
+                sub: "Tuần 5 • Bài 5 – Bài tập 2 của mục 5.4",
+                title: "Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung",
+                pdf: "Tuan5_BaoCao.pdf.pdf",
+                notes: [
+                    "Mục tiêu: Ứng dụng AI tạo sinh đúng cách như một công cụ hỗ trợ quá trình lên ý tưởng và xây dựng nội dung số.",
+                    "Nội dung trọng tâm: Soạn thảo, lựa chọn hình ảnh minh họa, chỉnh sửa lại sản phẩm theo góc nhìn cá nhân thay vì sao chép nguyên bản.",
+                    "Tệp báo cáo đã đính kèm: Tuan5_BaoCao.pdf.pdf."
+                ]
+            },
+            w6: {
+                sub: "Tuần 6 • Bài 6 – Bài tập 4 của mục 6.4",
+                title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
+                pdf: "Tuan6_BaoCao.pdf.pdf",
+                notes: [
+                    "Mục tiêu: Hình thành thói quen sử dụng công nghệ AI an toàn, minh bạch và giữ vững liêm chính học thuật.",
+                    "Nội dung trọng tâm: Phân biệt giữa hỗ trợ hợp lý và lệ thuộc vào AI, kiểm chứng lại thông tin và bảo vệ dữ liệu cá nhân.",
+                    "Tệp báo cáo đã đính kèm: Tuan6_BaoCao.pdf.pdf."
+                ]
+            }
+        };
+
+        const modal = document.getElementById('weekModal');
+
+        function openModal(key) {
+            const data = weeks[key];
+            if (!data) return;
+            document.getElementById('modal-sub').textContent = data.sub;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-pdf-link').href = data.pdf;
+
+            const body = document.getElementById('modal-body');
+            body.innerHTML = '';
+            data.notes.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'modal-item';
+                div.textContent = item;
+                body.appendChild(div);
+            });
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleKey(event, key) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openModal(key);
+            }
+        }
+
+        window.addEventListener('click', e => {
+            if (e.target === modal) closeModal();
+        });
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && modal.style.display === 'block') closeModal();
+        });
+    </script>
+</body>
+</html>
